@@ -3,23 +3,23 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#F5F5F5">
+    android:background="#F0F2F5">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp"
-        android:gravity="center_horizontal">
+        android:padding="20dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="AFT Print Bridge"
+            android:text="AFT Print Bridge Multi-Reparto"
             android:textSize="22sp"
             android:textStyle="bold"
-            android:textColor="#212121"
-            android:layout_marginBottom="16dp"/>
+            android:textColor="#1A237E"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="6dp"/>
 
         <TextView
             android:id="@+id/statusText"
@@ -27,74 +27,197 @@
             android:layout_height="wrap_content"
             android:text="● Servizio Attivo"
             android:textColor="#2E7D32"
-            android:textSize="16sp"
+            android:textSize="15sp"
             android:textStyle="bold"
-            android:layout_marginBottom="24dp"/>
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"/>
 
-        <!-- URL SERVER -->
+        <!-- ENDPOINT COMANDE -->
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="URL Server / Endpoint comande:"
-            android:textColor="#424242"
-            android:textSize="14sp"
-            android:textStyle="bold"/>
+            android:text="Endpoint Server Comande"
+            android:textStyle="bold"
+            android:textColor="#37474F"/>
 
         <EditText
             android:id="@+id/inputServerUrl"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="46dp"
             android:background="@android:drawable/editbox_background_normal"
             android:hint="https://menudelgiorno.online/ordini.php"
             android:inputType="textUri"
             android:padding="8dp"
-            android:layout_marginBottom="16dp"/>
+            android:layout_marginBottom="18dp"/>
 
-        <!-- IP STAMPANTE -->
-        <TextView
+        <!-- SEZIONE 1: BAR -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Indirizzo IP Stampante:"
-            android:textColor="#424242"
-            android:textSize="14sp"
-            android:textStyle="bold"/>
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
 
-        <EditText
-            android:id="@+id/inputPrinterIp"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:background="@android:drawable/editbox_background_normal"
-            android:hint="Es. 192.168.1.200"
-            android:inputType="text"
-            android:padding="8dp"
-            android:layout_marginBottom="16dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Stampante BAR"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#D84315"/>
 
-        <!-- PORTA STAMPANTE -->
-        <TextView
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <EditText
+                    android:id="@+id/inputBarIp"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="2"
+                    android:background="@android:drawable/editbox_background_normal"
+                    android:hint="IP Bar (es. 192.168.1.200)"
+                    android:inputType="text"
+                    android:padding="8dp"/>
+
+                <EditText
+                    android:id="@+id/inputBarPort"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@android:drawable/editbox_background_normal"
+                    android:hint="9100"
+                    android:text="9100"
+                    android:inputType="number"
+                    android:padding="8dp"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnTestBar"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="8dp"
+                android:text="TEST STAMPA BAR"/>
+        </LinearLayout>
+
+        <!-- SEZIONE 2: CUCINA -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Porta Stampante (default: 9100):"
-            android:textColor="#424242"
-            android:textSize="14sp"
-            android:textStyle="bold"/>
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
 
-        <EditText
-            android:id="@+id/inputPrinterPort"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. Stampante CUCINA"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <EditText
+                    android:id="@+id/inputKitchenIp"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="2"
+                    android:background="@android:drawable/editbox_background_normal"
+                    android:hint="IP Cucina (es. 192.168.1.201)"
+                    android:inputType="text"
+                    android:padding="8dp"/>
+
+                <EditText
+                    android:id="@+id/inputKitchenPort"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@android:drawable/editbox_background_normal"
+                    android:hint="9100"
+                    android:text="9100"
+                    android:inputType="number"
+                    android:padding="8dp"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnTestKitchen"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="8dp"
+                android:text="TEST STAMPA CUCINA"/>
+        </LinearLayout>
+
+        <!-- SEZIONE 3: PIZZERIA -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:background="@android:drawable/editbox_background_normal"
-            android:hint="9100"
-            android:text="9100"
-            android:inputType="number"
-            android:padding="8dp"
-            android:layout_marginBottom="24dp"/>
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="14dp"
+            android:layout_marginBottom="18dp">
 
-        <!-- PULSANTE SALVA -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Stampante PIZZERIA"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#E65100"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <EditText
+                    android:id="@+id/inputPizzaIp"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="2"
+                    android:background="@android:drawable/editbox_background_normal"
+                    android:hint="IP Pizzeria (opzionale)"
+                    android:inputType="text"
+                    android:padding="8dp"/>
+
+                <EditText
+                    android:id="@+id/inputPizzaPort"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@android:drawable/editbox_background_normal"
+                    android:hint="9100"
+                    android:text="9100"
+                    android:inputType="number"
+                    android:padding="8dp"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnTestPizza"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="8dp"
+                android:text="TEST STAMPA PIZZERIA"/>
+        </LinearLayout>
+
+        <!-- SALVA E APPLICA -->
         <Button
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
             android:layout_height="54dp"
-            android:text="SALVA E AVVIA BRIDGE"
+            android:text="SALVA E RIAVVIA BRIDGE"
             android:textSize="16sp"
             android:textStyle="bold"/>
 

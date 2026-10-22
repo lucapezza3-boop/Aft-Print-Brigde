@@ -1,4 +1,4 @@
-package it.aftvisual.printbridge
+package com.aftvisual.printbridge
 
 import android.app.Notification
 import android.app.NotificationChannel

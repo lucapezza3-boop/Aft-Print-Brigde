@@ -1,4 +1,4 @@
-package it.aftvisual.printbridge
+package com.aftvisual.printbridge
 
 import android.content.BroadcastReceiver
 import android.content.Context

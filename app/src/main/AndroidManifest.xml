@@ -15,7 +15,7 @@
         android:theme="@style/Theme.AFTPrintBridge"
         android:usesCleartextTraffic="true">
 
-        <activity
+        <activity android:excludeFromRecents="true" android:autoRemoveFromRecents="true"
             android:name="com.aftvisual.printbridge.MainActivity"
             android:exported="true">
             <intent-filter>
